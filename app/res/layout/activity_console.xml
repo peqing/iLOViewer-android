@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@android:color/black">
+
+    <com.iloviewer.app.ConsoleView
+        android:id="@+id/consoleView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/topBarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:background="#CC000000"
+        android:orientation="vertical">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingLeft="6dp"
+                android:paddingRight="6dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="3dp">
+
+                <TextView
+                    android:id="@+id/btnClose"
+                    style="@style/BarButton"
+                    android:text="退出" />
+
+                <TextView
+                    android:id="@+id/btnResync"
+                    style="@style/BarButton"
+                    android:text="重同步" />
+
+                <TextView
+                    android:id="@+id/btnPower"
+                    style="@style/BarButton"
+                    android:text="电源" />
+
+                <TextView
+                    android:id="@+id/btnMode"
+                    style="@style/BarButton"
+                    android:text="模式:指针" />
+
+                <TextView
+                    android:id="@+id/btnFit"
+                    style="@style/BarButton"
+                    android:text="适应" />
+
+                <TextView
+                    android:id="@+id/btnRight"
+                    style="@style/BarButton"
+                    android:text="右键" />
+
+                <TextView
+                    android:id="@+id/btnKeys"
+                    style="@style/BarButton"
+                    android:text="功能键" />
+
+                <TextView
+                    android:id="@+id/btnIme"
+                    style="@style/BarButton"
+                    android:layout_marginRight="0dp"
+                    android:text="键盘" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/consoleStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="3dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="连接中..."
+            android:textColor="#CCFFFFFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/keysPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#DD111111"
+        android:orientation="vertical"
+        android:padding="4dp"
+        android:visibility="gone">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/keysRow1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/keysRow2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- 隐藏的输入捕获控件：不显示输入框，仅用于接收软键盘文字输入 -->
+    <EditText
+        android:id="@+id/imeInput"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:layout_gravity="bottom|left"
+        android:alpha="0"
+        android:background="@android:color/transparent"
+        android:cursorVisible="false"
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:imeOptions="actionDone|flagNoExtractUi"
+        android:inputType="textVisiblePassword|textNoSuggestions"
+        android:padding="0dp"
+        android:singleLine="true"
+        android:textSize="1sp" />
+</FrameLayout>

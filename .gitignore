@@ -1,0 +1,18 @@
+# 构建工具链（JDK / Android build-tools / platform，体积大，按 README 自行下载）
+tools/
+
+# 调研参考资料（第三方仓库源码副本，不入库）
+research/
+
+# 构建中间产物（keystore 会由 build.py 自动生成）
+build/
+
+# 工作区本地记忆
+.workbuddy-ai/
+
+# 杂项
+*.idsig
+*.iml
+.idea/
+.DS_Store
+Thumbs.db
