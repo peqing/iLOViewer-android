@@ -87,30 +87,38 @@ public final class ServerActivity extends Activity {
                 startActivity(intent);
             }
         });
-        findViewById(R.id.btnMomentary).setOnClickListener(new View.OnClickListener() {
+        findViewById(R.id.btnPowerMenu).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                confirmPower("press_power_button", "瞬时按下电源按钮");
+                showPowerMenu();
             }
         });
-        findViewById(R.id.btnHold).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                confirmPower("hold_power_button", "长按电源按钮");
-            }
-        });
-        findViewById(R.id.btnColdBoot).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                confirmPower("system_coldboot", "冷启动（断电重启）");
-            }
-        });
-        findViewById(R.id.btnReset).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                confirmPower("system_reset", "系统复位（强制重启）");
-            }
-        });
+    }
+
+    /** 电源操作收进二级菜单：先选具体操作，再二次确认，避免误触 */
+    private void showPowerMenu() {
+        final String[] labels = {"瞬时按下", "长按电源", "冷启动", "系统复位"};
+        final String[] methods = {"press_power_button", "hold_power_button", "system_coldboot", "system_reset"};
+        final String[] descs = {
+                "相当于按一下电源键（开机/关机/休眠）",
+                "按住电源键不放（强制关机）",
+                "断电后重新上电（冷启动）",
+                "强制重启系统（系统复位）"
+        };
+        final String[] items = new String[labels.length];
+        for (int i = 0; i < labels.length; i++) {
+            items[i] = labels[i] + " — " + descs[i];
+        }
+        new AlertDialog.Builder(this)
+                .setTitle("选择电源操作")
+                .setItems(items, new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        confirmPower(methods[which], labels[which] + "（" + descs[which] + "）");
+                    }
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     @Override

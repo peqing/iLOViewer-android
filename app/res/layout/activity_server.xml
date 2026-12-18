@@ -115,47 +115,26 @@
                     android:layout_height="wrap_content"
                     android:text="电源控制" />
 
-                <LinearLayout
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="包含开关机、重启等操作，点击进入后选择并二次确认"
+                    android:textColor="@color/muted"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/btnPowerMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="46dp"
                     android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/btnMomentary"
-                        style="@style/PowerButton"
-                        android:text="瞬时按下" />
-
-                    <Space
-                        android:layout_width="8dp"
-                        android:layout_height="1dp" />
-
-                    <TextView
-                        android:id="@+id/btnHold"
-                        style="@style/PowerButton"
-                        android:text="长按电源" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/btnColdBoot"
-                        style="@style/PowerButton"
-                        android:text="冷启动" />
-
-                    <Space
-                        android:layout_width="8dp"
-                        android:layout_height="1dp" />
-
-                    <TextView
-                        android:id="@+id/btnReset"
-                        style="@style/PowerButton"
-                        android:text="系统复位" />
-                </LinearLayout>
+                    android:background="@drawable/btn_power"
+                    android:gravity="center"
+                    android:text="电源控制…"
+                    android:textColor="@color/text"
+                    android:textSize="15sp"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <TextView
                     android:id="@+id/btnConsole"
